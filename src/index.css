@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --canvas: #f8f8f6;
+  --surface: #ffffff;
+  --surface-tint: #f1f1ed;
+  --ink: #0f0f0f;
+  --ink-secondary: #4a4a4f;
+  --ink-muted: #71717a;
+  --rule: #d8d8d2;
+  --rule-strong: #111111;
+  --cobalt: #1d4ed8;
+  --cobalt-wash: #dbeafe;
+  --vermilion: #d93829;
+  --vermilion-wash: #fee2e2;
+  --emerald: #047857;
+  --emerald-wash: #d1fae5;
+  --amber: #b45309;
+  --amber-wash: #fef3c7;
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  code, .font-mono-nums {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Swiss architectural hairline grid backdrop (subtle, light-mode only) */
+.swiss-paper-grid {
+  background-image: linear-gradient(to right, rgba(17, 17, 17, 0.035) 1px, transparent 1px);
+  background-size: 25% 100%;
+}
+
+/* Custom sleek horizontal scroll hiding for film cover-flow */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
