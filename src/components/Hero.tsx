@@ -1,8 +1,7 @@
-import { useRef, useState, useEffect, ChangeEvent } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import {
   ArrowDownRight,
-  Camera,
   FileText,
   Github,
   Linkedin,
@@ -17,8 +16,6 @@ import { MaskedReveal } from './MaskedReveal';
 import { Magnetic } from './Magnetic';
 import { useScanMode } from '../context/ScanModeContext';
 import { useGitHubActivity } from '../hooks/useGitHubActivity';
-
-const PHOTO_STORAGE_KEY = 'bismay_portfolio_custom_photo';
 
 const SOCIAL_LINKS = [
   {
@@ -58,8 +55,6 @@ const SOCIAL_LINKS = [
 export function Hero() {
   const { scanMode } = useScanMode();
   const { activeDays, currentYear } = useGitHubActivity();
-  const [customPhoto, setCustomPhoto] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const heroRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -74,33 +69,6 @@ export function Hero() {
   const heroScale = useTransform(smoothProgress, [0, 1], [1, 0.968]);
   const heroOpacity = useTransform(smoothProgress, [0, 0.88], [1, 0.4]);
   const portraitY = useTransform(smoothProgress, [0, 1], [0, -24]);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(PHOTO_STORAGE_KEY);
-      if (saved) setCustomPhoto(saved);
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
-
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = typeof reader.result === 'string' ? reader.result : null;
-      if (result) {
-        setCustomPhoto(result);
-        try {
-          window.localStorage.setItem(PHOTO_STORAGE_KEY, result);
-        } catch {
-          // Ignore quota error
-        }
-      }
-    };
-    reader.readAsDataURL(file);
-  };
 
   return (
     <section
@@ -162,32 +130,15 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-start lg:col-span-4 lg:items-end"
           >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              className="hidden"
-              aria-label="Upload your own portrait photo"
-            />
             <div className="space-y-2.5">
-              <SwissTooltip content="Click to replace with your own photo" position="top">
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="group relative aspect-[4/5] w-[184px] overflow-hidden bg-[#EAEAE4] ring-1 ring-[#0F0F0F]/14 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)] sm:w-[208px] lg:w-[232px] cursor-pointer"
-                >
-                  <ImageWithFallback
-                    src={customPhoto || PROFILE.portrait}
-                    alt={PROFILE.fullName}
-                    fallbackLabel="BB"
-                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                    <Camera className="h-5 w-5 text-white" strokeWidth={1.75} />
-                  </span>
-                </button>
-              </SwissTooltip>
+              <div className="group relative aspect-[4/5] w-[184px] overflow-hidden bg-[#EAEAE4] ring-1 ring-[#0F0F0F]/14 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)] sm:w-[208px] lg:w-[232px]">
+                <ImageWithFallback
+                  src={PROFILE.portrait}
+                  alt={PROFILE.fullName}
+                  fallbackLabel="BB"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                />
+              </div>
               <div className="flex items-center justify-between text-[11px] font-medium text-[#71717A]">
                 <span>Portrait · 2026</span>
                 <span className="font-mono-nums">B.Tech EE</span>
